@@ -1,0 +1,213 @@
+﻿{
+    "generatedAt":  "2026-11-27 02:36:29",
+    "platform":  "Windows",
+    "system":  {
+                   "osName":  "Microsoft Windows 10 企业版 LTSC",
+                   "osVersion":  "10.0.19044",
+                   "architecture":  "64 位",
+                   "firmwareMode":  "UEFI",
+                   "secureBoot":  "Disabled",
+                   "systemManufacturer":  "ASUS",
+                   "systemModel":  "System Product Name"
+               },
+    "motherboard":  {
+                        "manufacturer":  "ASUSTeK COMPUTER INC.",
+                        "product":  "TUF GAMING B460M-PLUS",
+                        "version":  "Rev 1.xx",
+                        "biosVendor":  "American Megatrends Inc.",
+                        "biosVersion":  "1601",
+                        "biosReleaseDate":  "2022-02-11"
+                    },
+    "cpu":  [
+                {
+                    "name":  "Genuine Intel(R) CPU 0000 @ 3.00GHz",
+                    "manufacturer":  "GenuineIntel",
+                    "cores":  6,
+                    "threads":  12,
+                    "maxClockMHz":  3000,
+                    "socket":  "LGA1200",
+                    "caption":  "Intel64 Family 6 Model 165 Stepping 0"
+                }
+            ],
+    "memory":  {
+                   "totalGB":  32,
+                   "modules":  [
+                                   {
+                                       "slot":  "ChannelA-DIMM2",
+                                       "manufacturer":  "88BC",
+                                       "capacityGB":  16,
+                                       "speedMHz":  2666,
+                                       "type":  "DDR4",
+                                       "partNumber":  "VCM4UX26C19AG-SYXXSI"
+                                   },
+                                   {
+                                       "slot":  "ChannelB-DIMM2",
+                                       "manufacturer":  "88BC",
+                                       "capacityGB":  16,
+                                       "speedMHz":  2666,
+                                       "type":  "DDR4",
+                                       "partNumber":  "VCM4UX26C19AG-SYXXSI"
+                                   }
+                               ]
+               },
+    "gpus":  [
+                 {
+                     "name":  "Radeon RX 570 Series",
+                     "vendor":  "Advanced Micro Devices, Inc.",
+                     "vramGB":  4,
+                     "driverVersion":  "31.0.12027.9001",
+                     "resolution":  "3840x2160 @ 59Hz",
+                     "pnpDeviceId":  "PCI\\VEN_1002\u0026DEV_67DF\u0026SUBSYS_C5701682\u0026REV_EF\\4\u002640B9D52\u00260\u00260008"
+                 },
+                 {
+                     "name":  "Intel(R) UHD Graphics 630",
+                     "vendor":  "Intel Corporation",
+                     "vramGB":  1,
+                     "driverVersion":  "31.0.101.2140",
+                     "resolution":  "未激活 / 无显示器连接",
+                     "pnpDeviceId":  "PCI\\VEN_8086\u0026DEV_9BC8\u0026SUBSYS_86941043\u0026REV_00\\3\u002611583659\u00260\u002610"
+                 }
+             ],
+    "disks":  [
+                  {
+                      "number":  0,
+                      "model":  "HP SSD EX900 250GB",
+                      "busType":  "NVMe",
+                      "mediaType":  "SSD",
+                      "sizeGB":  232.89,
+                      "partitionStyle":  "GPT"
+                  }
+              ],
+    "volumes":  [
+                    {
+                        "drive":  "C:",
+                        "label":  "",
+                        "fileSystem":  "NTFS",
+                        "sizeGB":  231.97,
+                        "freeGB":  83.07
+                    }
+                ],
+    "network":  [
+                    {
+                        "name":  "Intel(R) Ethernet Connection (12) I219-V",
+                        "manufacturer":  "Intel",
+                        "interfaceName":  "以太网 2",
+                        "status":  "Connected",
+                        "pnpDeviceId":  "PCI\\VEN_8086\u0026DEV_0D55\u0026SUBSYS_86721043\u0026REV_00\\3\u002611583659\u00260\u0026FE"
+                    }
+                ],
+    "audio":  [
+                  {
+                      "name":  "英特尔(R) 显示器音频",
+                      "manufacturer":  "Intel(R) Corporation",
+                      "pnpDeviceId":  "HDAUDIO\\FUNC_01\u0026VEN_8086\u0026DEV_280B\u0026SUBSYS_80860101\u0026REV_1000\\4\u0026E6C8BD1\u00260\u00260201"
+                  },
+                  {
+                      "name":  "High Definition Audio 设备",
+                      "manufacturer":  "Microsoft",
+                      "pnpDeviceId":  "HDAUDIO\\FUNC_01\u0026VEN_10EC\u0026DEV_0B00\u0026SUBSYS_10438796\u0026REV_1000\\4\u0026E6C8BD1\u00260\u00260001"
+                  },
+                  {
+                      "name":  "NVIDIA Virtual Audio Device (Wave Extensible) (WDM)",
+                      "manufacturer":  "NVIDIA",
+                      "pnpDeviceId":  "ROOT\\UNNAMED_DEVICE\\0000"
+                  },
+                  {
+                      "name":  "AMD High Definition Audio Device",
+                      "manufacturer":  "Advanced Micro Devices",
+                      "pnpDeviceId":  "HDAUDIO\\FUNC_01\u0026VEN_1002\u0026DEV_AA01\u0026SUBSYS_00AA0100\u0026REV_1007\\5\u0026280A94C6\u00260\u00260001"
+                  }
+              ],
+    "pciDevices":  [
+                       {
+                           "pnpClass":  "Display",
+                           "name":  "Intel(R) UHD Graphics 630",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_9BC8\u0026SUBSYS_86941043\u0026REV_00\\3\u002611583659\u00260\u002610"
+                       },
+                       {
+                           "pnpClass":  "Display",
+                           "name":  "Radeon RX 570 Series",
+                           "deviceId":  "PCI\\VEN_1002\u0026DEV_67DF\u0026SUBSYS_C5701682\u0026REV_EF\\4\u002640B9D52\u00260\u00260008"
+                       },
+                       {
+                           "pnpClass":  "HDC",
+                           "name":  "标准 SATA AHCI 控制器",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_A382\u0026SUBSYS_86941043\u0026REV_00\\3\u002611583659\u00260\u0026B8"
+                       },
+                       {
+                           "pnpClass":  "MEDIA",
+                           "name":  "AMD High Definition Audio Device",
+                           "deviceId":  "HDAUDIO\\FUNC_01\u0026VEN_1002\u0026DEV_AA01\u0026SUBSYS_00AA0100\u0026REV_1007\\5\u0026280A94C6\u00260\u00260001"
+                       },
+                       {
+                           "pnpClass":  "MEDIA",
+                           "name":  "High Definition Audio 设备",
+                           "deviceId":  "HDAUDIO\\FUNC_01\u0026VEN_10EC\u0026DEV_0B00\u0026SUBSYS_10438796\u0026REV_1000\\4\u0026E6C8BD1\u00260\u00260001"
+                       },
+                       {
+                           "pnpClass":  "MEDIA",
+                           "name":  "英特尔(R) 显示器音频",
+                           "deviceId":  "HDAUDIO\\FUNC_01\u0026VEN_8086\u0026DEV_280B\u0026SUBSYS_80860101\u0026REV_1000\\4\u0026E6C8BD1\u00260\u00260201"
+                       },
+                       {
+                           "pnpClass":  "Net",
+                           "name":  "Intel(R) Ethernet Connection (12) I219-V",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_0D55\u0026SUBSYS_86721043\u0026REV_00\\3\u002611583659\u00260\u0026FE"
+                       },
+                       {
+                           "pnpClass":  "SCSIAdapter",
+                           "name":  "标准 NVM Express 控制器",
+                           "deviceId":  "PCI\\VEN_126F\u0026DEV_2263\u0026SUBSYS_2263126F\u0026REV_03\\4\u0026270D5018\u00260\u002600E8"
+                       },
+                       {
+                           "pnpClass":  "System",
+                           "name":  "High Definition Audio 控制器",
+                           "deviceId":  "PCI\\VEN_1002\u0026DEV_AAF0\u0026SUBSYS_AAF01682\u0026REV_00\\4\u002640B9D52\u00260\u00260108"
+                       },
+                       {
+                           "pnpClass":  "System",
+                           "name":  "High Definition Audio 控制器",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_A3F0\u0026SUBSYS_87961043\u0026REV_00\\3\u002611583659\u00260\u0026FB"
+                       },
+                       {
+                           "pnpClass":  "System",
+                           "name":  "Intel(R) Management Engine Interface #1",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_A3BA\u0026SUBSYS_86941043\u0026REV_00\\3\u002611583659\u00260\u0026B0"
+                       },
+                       {
+                           "pnpClass":  "System",
+                           "name":  "PCI 到 PCI 桥",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_A3E9\u0026SUBSYS_86941043\u0026REV_F0\\3\u002611583659\u00260\u0026D8"
+                       },
+                       {
+                           "pnpClass":  "System",
+                           "name":  "PCI 到 PCI 桥",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_A392\u0026SUBSYS_86941043\u0026REV_F0\\3\u002611583659\u00260\u0026E0"
+                       },
+                       {
+                           "pnpClass":  "System",
+                           "name":  "PCI 到 PCI 桥",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_1901\u0026SUBSYS_86941043\u0026REV_00\\3\u002611583659\u00260\u002608"
+                       },
+                       {
+                           "pnpClass":  "System",
+                           "name":  "PCI 到 PCI 桥",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_A398\u0026SUBSYS_86941043\u0026REV_F0\\3\u002611583659\u00260\u0026E8"
+                       },
+                       {
+                           "pnpClass":  "System",
+                           "name":  "PCI 标准 ISA 桥",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_A3C8\u0026SUBSYS_86941043\u0026REV_00\\3\u002611583659\u00260\u0026F8"
+                       },
+                       {
+                           "pnpClass":  "System",
+                           "name":  "PCI 标准主机 CPU 桥",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_9B53\u0026SUBSYS_86941043\u0026REV_00\\3\u002611583659\u00260\u002600"
+                       },
+                       {
+                           "pnpClass":  "USB",
+                           "name":  "Intel(R) USB 3.0 可扩展主机控制器 - 1.0 (Microsoft)",
+                           "deviceId":  "PCI\\VEN_8086\u0026DEV_A3AF\u0026SUBSYS_86941043\u0026REV_00\\3\u002611583659\u00260\u0026A0"
+                       }
+                   ]
+}
