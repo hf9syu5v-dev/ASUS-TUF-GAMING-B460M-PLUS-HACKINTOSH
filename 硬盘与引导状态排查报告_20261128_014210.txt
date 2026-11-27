@@ -1,0 +1,114 @@
+========================================================================
+ ASUS B460M-PLUS · 硬盘分区与 EFI 独立引导深度排查报告
+ 生成时间: 2026-11-28 01:42:10
+ 报告路径: /Users/tangyiheng/Desktop/硬盘与引导状态排查报告_20261128_014210.txt
+========================================================================
+
+==================== [1/5] 物理磁盘与分区拓扑 (diskutil list) ====================
+
+--- 全量磁盘与分区表一览 (diskutil list) ---
+/dev/disk0 (external, physical):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:     FDisk_partition_scheme                        *7.8 GB     disk0
+   1:             Windows_FAT_32 OC_USB                  7.8 GB     disk0s1
+
+/dev/disk1 (internal, physical):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      GUID_partition_scheme                        *128.0 GB   disk1
+   1:         Microsoft Reserved                         16.8 MB    disk1s1
+   2:       Microsoft Basic Data EFI                     2.1 GB     disk1s2
+   3:                 Apple_APFS Container disk2         125.9 GB   disk1s3
+
+/dev/disk2 (synthesized):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      APFS Container Scheme -                      +125.9 GB   disk2
+                                 Physical Store disk1s3
+   1:                APFS Volume MacOS - 数据            5.7 GB     disk2s1
+   2:                APFS Volume Preboot                 2.4 GB     disk2s2
+   3:                APFS Volume Recovery                1.3 GB     disk2s3
+   4:                APFS Volume MacOS                   11.3 GB    disk2s4
+   5:              APFS Snapshot com.apple.os.update-... 11.3 GB    disk2s4s1
+   6:                APFS Volume VM                      1.1 MB     disk2s6
+
+/dev/disk3 (disk image):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:                                                   +4.2 MB     disk3
+
+/dev/disk4 (synthesized):
+   #:                       TYPE NAME                    SIZE       IDENTIFIER
+   0:      APFS Container Scheme -                      +4.2 MB     disk4
+                                 Physical Store disk3
+   1:                APFS Volume Creedence11M6270.SEC... 692.2 KB   disk4s1
+
+
+==================== [2/5] macOS 系统根盘底层存储拓扑追溯 ====================
+当前挂载根目录 / 的卷设备: /dev/disk2s4s1
+APFS 物理存储分区: disk1s3
+磁盘整体代号 (Part of Whole): disk2
+-> 判定 macOS 系统所在底层物理主盘为: /dev/disk1
+
+==================== [3/5] 各物理磁盘 ESP 引导分区探测与文件清点 ====================
+发现物理磁盘列表: disk0 disk1 
+
+------------------------------------------------------------------------
+检查物理盘 /dev/disk0 基本信息：
+   Device Node:               /dev/disk0
+   Device / Media Name:       TransMemory
+  -> 首分区探测: /dev/disk0s1
+     分区类型: Windows_FAT_32
+     文件系统: MS-DOS FAT32
+     卷名称:   OC_USB
+     当前挂载: /Volumes/OC_USB
+     --- 检查 /dev/disk0s1 根目录文件 ---
+total 6280
+drwx------@ 1 tangyiheng  staff       0 11 27 05:17 .
+drwxr-xr-x  6 root        wheel     192 11 28 00:49 ..
+drwx------  1 tangyiheng  staff    4096 11 28 00:49 .fseventsd
+drwx------  1 tangyiheng  staff    4096 11 27 05:17 .Spotlight-V100
+drwx------  1 tangyiheng  staff    4096 11 27 18:49 com.apple.recovery.boot
+drwx------  1 tangyiheng  staff    4096 11 27 23:37 EFI
+drwx------  1 tangyiheng  staff    4096 11 27 18:48 EFI_Backup_20261127_231930
+drwx------  1 tangyiheng  staff    4096 11 27 23:19 EFI_Backup_20261127_232615
+drwx------  1 tangyiheng  staff    4096 11 27 23:26 EFI_Backup_20261127_233731
+-rwx------  1 tangyiheng  staff  262144 11 27 12:56 opencore-2026-11-27-125618.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 13:07 opencore-2026-11-27-130653.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 13:09 opencore-2026-11-27-130935.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 13:12 opencore-2026-11-27-131146.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 14:17 opencore-2026-11-27-141710.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 15:39 opencore-2026-11-27-153927.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 15:45 opencore-2026-11-27-154506.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 16:27 opencore-2026-11-27-162653.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 16:48 opencore-2026-11-27-164823.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 19:13 opencore-2026-11-27-191237.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 19:36 opencore-2026-11-27-193646.txt
+-rwx------  1 tangyiheng  staff  262144 11 27 19:38 opencore-2026-11-27-193727.txt
+-rwx------  1 tangyiheng  staff   29718 11 27 23:38 stage5_post_install.command
+drwx------  1 tangyiheng  staff    4096 11 27 18:48 System Volume Information
+     [发现] 存在 /efi 文件夹！
+       -> [通过] 存在 UEFI 启动核心: EFI/BOOT/BOOTx64.efi
+       -> [通过] 存在 OpenCore: EFI/OC/OpenCore.efi
+       -> [通过] 存在 config.plist (大小:    20610 字节)
+     --- EFI 目录结构 (深度 2 层) ---
+/Volumes/OC_USB/efi
+/Volumes/OC_USB/efi/BOOT
+/Volumes/OC_USB/efi/BOOT/BOOTx64.efi
+/Volumes/OC_USB/efi/OC
+/Volumes/OC_USB/efi/OC/ACPI
+/Volumes/OC_USB/efi/OC/Drivers
+/Volumes/OC_USB/efi/OC/Kexts
+/Volumes/OC_USB/efi/OC/Resources
+/Volumes/OC_USB/efi/OC/Tools
+/Volumes/OC_USB/efi/OC/OpenCore.efi
+/Volumes/OC_USB/efi/OC/config.plist
+/Volumes/OC_USB/efi/OC/config.plist.bak_20261128_011333
+/Volumes/OC_USB/efi/OC/config.plist.bak_20261128_011739
+
+------------------------------------------------------------------------
+检查物理盘 /dev/disk1 基本信息：
+   Device Node:               /dev/disk1
+   Device / Media Name:       LITEON IT LCS-128L9S-HP
+  -> 首分区探测: /dev/disk1s1
+     分区类型: Microsoft Reserved
+     文件系统: 无 (未格式化或未识别)
+     卷名称:   Not applicable (no file system)
+     当前挂载: 未挂载
